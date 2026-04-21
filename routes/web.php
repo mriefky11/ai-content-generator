@@ -1,10 +1,11 @@
 <?php
 
+use App\Http\Controllers\ContentController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('auth.login');
 });
 
 Route::get('/dashboard', function () {
@@ -17,4 +18,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::middleware('auth')->group(function () {
+    Route::get('/generate', [ContentController::class, 'index'])->name('content.generate.index');
+    Route::post('/generate', [ContentController::class, 'generate'])->name('content.generate.store');
+    Route::get('/history', [ContentController::class, 'history'])->name('content.history.index');
+    Route::delete('/history/{contentHistory}', [ContentController::class, 'destroy'])->name('content.history.destroy');
+    Route::get('/history/{contentHistory}/export', [ContentController::class, 'export'])->name('content.history.export');
+});
+
+require __DIR__ . '/auth.php';
