@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'openrouter' => [
+        'key' => env('OPENROUTER_API_KEY'),
+        'base_url' => env('OPENROUTER_BASE_URL', 'https://openrouter.ai/api/v1'),
+        'model' => env('OPENROUTER_MODEL', 'arcee-ai/trinity-large-preview:free'),
+        'daily_limit' => (int) env('OPENROUTER_DAILY_LIMIT', 45),
+        'minute_limit' => (int) env('OPENROUTER_MINUTE_LIMIT', 15),
+    ],
 ];
